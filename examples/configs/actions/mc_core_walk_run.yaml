@@ -1,0 +1,11 @@
+# McCoreRunner - walk_run action
+# Delegates to mc_core_q1's walk_run runner
+
+runner_name: mc_core_runner
+cfg_path: ""
+
+params:
+  action_name: walk_run
+  duration_sec: 20        # Duration for this action (action_sequence_player also sets duration, this is the runner's own limit)
+  service_timeout: 5.0
+  call_timeout: 10.0

@@ -1,0 +1,11 @@
+# McCoreRunner - blind_terrain action
+# Delegates to mc_core_q1's blind_terrain runner
+
+runner_name: mc_core_runner
+cfg_path: ""
+
+params:
+  action_name: blind_terrain
+  duration_sec: 20        # Duration for this action
+  service_timeout: 5.0
+  call_timeout: 10.0

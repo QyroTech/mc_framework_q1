@@ -1,0 +1,6 @@
+# Request: switch to action
+string action_name
+---
+# Response: success status
+bool success
+string message

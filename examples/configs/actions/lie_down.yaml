@@ -1,0 +1,105 @@
+BaseConfig:
+  dt: 0.002
+  seq: &q1_lie_down_joints [
+    'left_hip_pitch_joint',
+    'left_hip_roll_joint',
+    'left_hip_yaw_joint',
+    'left_knee_joint',
+    'left_ankle_pitch_joint',
+    'left_ankle_roll_joint',
+    'right_hip_pitch_joint',
+    'right_hip_roll_joint',
+    'right_hip_yaw_joint',
+    'right_knee_joint',
+    'right_ankle_pitch_joint',
+    'right_ankle_roll_joint',
+    'waist_roll_joint',
+    'waist_yaw_joint',
+    'left_shoulder_pitch_joint',
+    'left_shoulder_roll_joint',
+    'left_shoulder_yaw_joint',
+    'left_elbow_joint',
+    'right_shoulder_pitch_joint',
+    'right_shoulder_roll_joint',
+    'right_shoulder_yaw_joint',
+    'right_elbow_joint',
+  ]
+  action_seq: *q1_lie_down_joints
+
+LieDownConfig:
+  first_phase_joint_pos:
+    - name: left_shoulder_roll_joint
+      position: 0.8
+    - name: right_shoulder_roll_joint
+      position: -0.8
+
+  first_phase_duration: 2.0
+
+  default_pos: [
+    -0.09, -0.02, -0.02, 0.22, -0.13, 0.0,
+    -0.09, 0.02, 0.02, 0.22, -0.13, 0.0,
+    0.0, 0.0,
+    0.0, 0.18, 0.0, 1.4,
+    0.0, -0.18, 0.0, 1.4,
+  ]
+
+  kps: [
+    80.0, 80.0, 80.0, 80.0, 90.0, 80.0,
+    80.0, 80.0, 80.0, 80.0, 90.0, 80.0,
+    100.0, 50.0,
+    20.0, 20.0, 20.0, 20.0,
+    20.0, 20.0, 20.0, 20.0,
+  ]
+
+  kds: [
+    3.0, 3.0, 3.0, 3.0, 3.0, 3.0,
+    3.0, 3.0, 3.0, 3.0, 3.0, 3.0,
+    3.0, 3.0,
+    3.0, 3.0, 3.0, 3.0,
+    3.0, 3.0, 3.0, 3.0,
+  ]
+
+  damping_duration: 2.0
+
+  mimic:
+    face_up:
+      motion_name: BIPED_LIE_FACE_UP
+      model_path: ../assets/rl_models/q1_lie_v1.1_20260709.onnx
+      trajectory_path: ../assets/npz/q1_lie_v1.1_20260709.npz
+      dt: 0.02
+      obs_clip: 100.0
+      action_clip: 100.0
+      ang_vel_scale: 1.0
+      transition_window_duration: 0.4
+      imu_roll_offset: 0.0
+      imu_pitch_offset: 0.0
+      gravity_guard:
+        enable: false
+      action_scale: [
+        0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+        0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+        0.25, 0.25,
+        0.25, 0.25, 0.25, 0.25,
+        0.25, 0.25, 0.25, 0.25,
+      ]
+      default_pos: [
+        -0.09, -0.02, -0.02, 0.22, -0.13, 0.0,
+        -0.09, 0.02, 0.02, 0.22, -0.13, 0.0,
+        0.0, 0.0,
+        0.0, 0.18, 0.0, 1.4,
+        0.0, -0.18, 0.0, 1.4,
+      ]
+      kps: [
+        30.0, 30.0, 30.0, 30.0, 20.0, 20.0,
+        30.0, 30.0, 30.0, 30.0, 20.0, 20.0,
+        80.0, 30.0,
+        20.0, 20.0, 20.0, 20.0,
+        20.0, 20.0, 20.0, 20.0,
+      ]
+      kds: [
+        1.5, 1.5, 1.5, 1.5, 1.5, 1.5,
+        1.5, 1.5, 1.5, 1.5, 1.5, 1.5,
+        3.5, 1.5,
+        1.5, 1.5, 1.5, 1.5,
+        1.5, 1.5, 1.5, 1.5,
+      ]

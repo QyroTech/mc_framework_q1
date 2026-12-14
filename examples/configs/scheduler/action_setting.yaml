@@ -1,0 +1,89 @@
+resident_actions: {}
+
+transition_actions:
+  DAMPING_DEFAULT:
+    - runners:
+        - name: damping
+          cfg_path: ../actions/damping.yaml
+      period_ms: 2
+      priority: 0
+      cpu_affinity: []
+
+  ZERO_TORQUE:
+    - runners:
+        - name: zero_torque
+          cfg_path: ../actions/zero_torque.yaml
+      period_ms: 2
+      priority: 0
+      cpu_affinity: []
+
+  STAND_UP:
+    - runners:
+        - name: mimic_opensource_v2
+          cfg_path: ../actions/mimic_opensource_v2_config.yaml
+          motion_name: LYING_FACE_UP_GET_UP_OS
+          model_path: ../assets/rl_models/q1_getUp_v4.0_20260708.onnx
+          trajectory_path: ../assets/npz/q1_getUp_v4.0_20260708.npz
+      period_ms: 2
+      priority: 0
+      cpu_affinity: []
+
+  BIPED_STAND_DEFAULT:
+    - runners:
+        - name: q1_stand_default
+          cfg_path: ../actions/biped_stand_default.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+
+  LIE_FACE_UP:
+    - runners:
+        - name: mimic_opensource_v2
+          cfg_path: ../actions/mimic_opensource_v2_config.yaml
+          motion_name: STANDING_TO_LYING_FACE_UP
+          model_path: ../assets/rl_models/q1_lie_v1.1_20260709.onnx
+          trajectory_path: ../assets/npz/q1_lie_v1.1_20260709.npz
+      period_ms: 2
+      priority: 0
+      cpu_affinity: []
+
+  PASSIVE_DEFAULT:
+    - runners:
+        - name: q1_stand_default
+          cfg_path: ../actions/biped_stand_default.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+
+  LYING_DEFAULT:
+    - runners:
+        - name: q1_stand_default
+          cfg_path: ../actions/biped_stand_default.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+
+  MC_CORE_WALK_RUN:
+    - runners:
+        - name: mc_core_runner
+          cfg_path: ../actions/mc_core_walk_run.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+
+  MC_CORE_BLIND_TERRAIN:
+    - runners:
+        - name: mc_core_runner
+          cfg_path: ../actions/mc_core_blind_terrain.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+
+  MC_CORE_WBC:
+    - runners:
+        - name: mc_core_runner
+          cfg_path: ../actions/mc_core_wbc.yaml
+      period_ms: 10
+      priority: 0
+      cpu_affinity: []
+

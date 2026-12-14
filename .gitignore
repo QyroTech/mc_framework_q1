@@ -1,0 +1,26 @@
+# Git sync scripts (local only)
+git_push.sh
+git_pull.sh
+
+# IDE & AI tools
+.qoder/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+install/
+
+log/
+
+# OS
+.DS_Store
+Thumbs.db
+
+#vscode
+.vscode/

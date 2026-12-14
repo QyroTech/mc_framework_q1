@@ -1,0 +1,69 @@
+# Action Sequence Configuration
+# Usage: python3 examples/run_q1.py --sequence <name>
+#
+# 本文件定义了 run_q1.py --sequence 参数可用的所有动作序列。
+# 每个序列包含一组按顺序执行的 action，sequence 执行完毕后执行 end_action。
+# 修改本文件可自定义机器人的动作流程，无需重新编译。
+#
+# 可用序列:
+#   default              - 起身 + 站立 + 躺下（纯开源动作，无需 mc_core_q1）
+#   mc_core_walk         - 起身 + mc_core 行走  mc_core_q1 联动）
+#   mc_core_walk_wbc     - 起身 + mc_core WBC（需 mc_core_q1 联动）
+#   mc_core_blind_terrain - 起身 + mc_core 越障行走（需 mc_core_q1 联动）
+#   mc_core_full         - 起身 + 行走 + 越障行走 + WBC + 站立（需 mc_core_q1 联动）
+#
+# 每个 action 字段:
+#   action       - 动作名称（对应 examples/configs/actions/ 下的 YAML 文件名）
+#   duration_sec - 该动作的最大执行时间（秒）
+#
+# end_action - 序列结束后执行的动作（空字符串表示不执行）
+
+default:
+  actions:
+    - action: "STAND_UP"
+      duration_sec: 7
+    - action: "BIPED_STAND_DEFAULT"
+      duration_sec: 20
+    - action: "LIE_FACE_UP" #LIE_FACE_UP
+      duration_sec: 8
+  end_action: "ZERO_TORQUE"
+
+# MC_CORE walking test sequence
+mc_core_walk:
+  actions:
+    - action: "STAND_UP"
+      duration_sec: 7  
+    - action: "MC_CORE_WALK_RUN"
+      duration_sec: 1
+  end_action: "MC_CORE_WALK_RUN"
+
+mc_core_walk_wbc:
+  actions:
+    - action: "STAND_UP"
+      duration_sec: 7
+    - action: "MC_CORE_WBC"
+      duration_sec: 1
+  end_action: "MC_CORE_WBC"
+
+mc_core_blind_terrain:
+  actions:
+    - action: "STAND_UP"
+      duration_sec: 7
+    - action: "MC_CORE_BLIND_TERRAIN"
+      duration_sec: 1
+  end_action: "MC_CORE_BLIND_TERRAIN"
+
+# MC_CORE full test: walk → terrain → wbc
+mc_core_full:
+  actions:
+    - action: "STAND_UP"
+      duration_sec: 10
+    - action: "MC_CORE_WALK_RUN"
+      duration_sec: 15
+    - action: "MC_CORE_BLIND_TERRAIN"
+      duration_sec: 15
+    - action: "MC_CORE_WBC"
+      duration_sec: 15
+    - action: "BIPED_STAND_DEFAULT"
+      duration_sec: 5
+  end_action: "BIPED_STAND_DEFAULT"

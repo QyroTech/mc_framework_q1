@@ -1,0 +1,34 @@
+# Action Setting Configuration
+# Maps action names to runner configurations
+
+resident_actions:
+  walk_run:
+    - runners:
+        - name: walk_run
+          cfg_path: rl/walk_run.yaml
+          type: RL
+
+  blind_terrain:
+    - runners:
+        - name: blind_terrain
+          cfg_path: rl/blind_terrain.yaml
+          type: RL
+
+  wbc:
+    - runners:
+        - name: wbc
+          cfg_path: rl/wbc.yaml
+          type: RL
+
+transition_actions:
+  stand_up:
+    - runners:
+        - name: stand_up
+          cfg_path: rl/stand_up.yaml
+          type: StandUp
+
+  damping:
+    - runners:
+        - name: damping
+          cfg_path: ""
+          type: DAMPING

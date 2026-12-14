@@ -1,0 +1,11 @@
+# McCoreRunner - wbc action
+# Delegates to mc_core_q1's wbc runner
+
+runner_name: mc_core_runner
+cfg_path: ""
+
+params:
+  action_name: wbc
+  duration_sec: 15        # Duration for this action
+  service_timeout: 5.0
+  call_timeout: 10.0

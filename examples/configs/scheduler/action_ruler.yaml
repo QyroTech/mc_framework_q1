@@ -1,0 +1,61 @@
+common_rules:
+  allow_all_switch_to:
+    - DAMPING_DEFAULT
+    - LIE_FACE_UP
+    - ZERO_TORQUE
+  allow_switch_to_all: []
+  skip_actions:
+    - DAMPING_DEFAULT
+    - BIPED_STAND_DEFAULT
+
+action_rules:
+  DAMPING_DEFAULT:
+    next_actions:
+      - STAND_UP
+
+  STAND_UP:
+    next_actions:
+       - MC_CORE_WALK_RUN
+       - MC_CORE_BLIND_TERRAIN
+       - MC_CORE_WBC
+       - BIPED_STAND_DEFAULT
+
+  MC_CORE_WALK_RUN:
+    next_actions:
+      - STAND_UP
+      - MC_CORE_BLIND_TERRAIN
+      - MC_CORE_WBC
+      - BIPED_STAND_DEFAULT
+      - LIE_FACE_UP
+
+  MC_CORE_BLIND_TERRAIN:
+    next_actions:
+      - STAND_UP
+      - MC_CORE_WALK_RUN
+      - MC_CORE_WBC
+      - BIPED_STAND_DEFAULT
+
+  MC_CORE_WBC:
+    next_actions:
+      - STAND_UP
+      - MC_CORE_WALK_RUN
+      - MC_CORE_BLIND_TERRAIN
+      - BIPED_STAND_DEFAULT
+
+  BIPED_STAND_DEFAULT:
+    next_actions:
+      - STAND_UP
+      - LIE_FACE_UP
+
+  LIE_FACE_UP:
+    next_actions:
+      - STAND_UP
+      - PASSIVE_DEFAULT
+
+  PASSIVE_DEFAULT:
+    next_actions:
+      - STAND_UP
+      - LIE_FACE_UP
+
+  LYING_DEFAULT:
+    next_actions: []

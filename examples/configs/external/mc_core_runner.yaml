@@ -1,0 +1,16 @@
+# McCoreRunner configuration
+# Delegates motion control to mc_core_q1 C++ process via ROS2 Service
+
+runner_name: mc_core_runner
+cfg_path: ""  # Not used by this runner
+
+params:
+  # Action name to request from mc_core_q1
+  # Options: walk_run, blind_terrain, wbc, stop
+  action_name: walk_run
+
+  # Timeout waiting for service to become available (seconds)
+  service_timeout: 5.0
+
+  # Timeout waiting for service response (seconds)
+  call_timeout: 10.0
