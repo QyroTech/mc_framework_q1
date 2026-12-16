@@ -68,10 +68,10 @@ done
 # Determine binary and config names based on robot series
 if [[ "${ROBOT_SERIES}" == "T" ]]; then
   PROJECT_NAME="mc_core_t1"
-  ROBOT_CONFIG="configs/robot_t1.yaml"
+  ROBOT_CONFIG="build-aarch64/configs_encrypted/robot_t1.yaml"
 else
   PROJECT_NAME="mc_core_q1"
-  ROBOT_CONFIG="configs/robot.yaml"
+  ROBOT_CONFIG="build-aarch64/configs_encrypted/robot.yaml"
 fi
 
 BINARY="${BUILD_DIR}/${PROJECT_NAME}"
@@ -177,27 +177,6 @@ for i in "${!ARGS[@]}"; do
     break
   fi
 done
-
-# ── CPU 核心数校验: 超出部分取模 ──
-NUM_CORES=$(nproc)
-IFS='-' read -ra CPU_PARTS <<< "${CPU_AFFINITY}"
-if [[ ${#CPU_PARTS[@]} -eq 2 ]]; then
-  CPU_START=${CPU_PARTS[0]}
-  CPU_END=${CPU_PARTS[1]}
-  NORM_START=$((CPU_START % NUM_CORES))
-  NORM_END=$((CPU_END % NUM_CORES))
-  if [[ $NORM_START -ne $CPU_START || $NORM_END -ne $CPU_END ]]; then
-    echo "⚠️  CPU affinity ${CPU_AFFINITY} exceeds core count (${NUM_CORES}), wrapping to ${NORM_START}-${NORM_END}"
-    CPU_AFFINITY="${NORM_START}-${NORM_END}"
-  fi
-elif [[ ${#CPU_PARTS[@]} -eq 1 && "${CPU_PARTS[0]}" =~ ^[0-9]+$ ]]; then
-  SINGLE_CPU=${CPU_PARTS[0]}
-  NORM_CPU=$((SINGLE_CPU % NUM_CORES))
-  if [[ $NORM_CPU -ne $SINGLE_CPU ]]; then
-    echo "⚠️  CPU affinity ${SINGLE_CPU} exceeds core count (${NUM_CORES}), wrapping to ${NORM_CPU}"
-    CPU_AFFINITY="${NORM_CPU}"
-  fi
-fi
 
 echo "🚀 Starting: taskset -c ${CPU_AFFINITY} $BINARY ${ARGS[@]}"
 exec taskset -c "${CPU_AFFINITY}" "$BINARY" "${ARGS[@]}"

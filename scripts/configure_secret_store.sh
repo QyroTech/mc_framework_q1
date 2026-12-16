@@ -258,19 +258,13 @@ deploy_mc_core_q1() {
         return 0
     fi
 
-    # 目标已存在同名可执行文件 → 跳过（幂等）
-    if [[ -f "${dest_dir}/build-aarch64/mc_core_q1" ]]; then
-        echo "   ✓ mc_core_q1 已存在于 ${dest_dir}，跳过复制"
-        return 0
-    fi
-
-    echo "   复制 ${source_dir} → ${dest_dir} ..."
+    echo "   强制复制 ${source_dir} → ${dest_dir} ..."
     mkdir -p "${dest_dir}"
-    cp -r "${source_dir}/build-aarch64" "${dest_dir}/"
-    [[ -f "${source_dir}/run.sh" ]] && cp "${source_dir}/run.sh" "${dest_dir}/"
+    cp -rf "${source_dir}/build-aarch64" "${dest_dir}/"
+    [[ -f "${source_dir}/run.sh" ]] && cp -f "${source_dir}/run.sh" "${dest_dir}/"
     if [[ -d "${source_dir}/scripts" ]]; then
         mkdir -p "${dest_dir}/scripts"
-        cp "${source_dir}/scripts/configure_secret_store.sh" "${dest_dir}/scripts/" 2>/dev/null || true
+        cp -f "${source_dir}/scripts/configure_secret_store.sh" "${dest_dir}/scripts/" 2>/dev/null || true
     fi
     echo "   ✓ mc_core_q1 已复制到 ${dest_dir}"
     return 0
